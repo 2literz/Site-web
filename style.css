@@ -1,0 +1,404 @@
+:root{
+    /*colors*/
+    --BGcolor: #181818;
+    --basictext : #f3f3f3;
+    --primarytext : #be2222;
+    --mainred : #972a2a;
+    --mainredbrighter : #d63d3d;
+    --mainwhite : rgb(241, 241, 241);
+    --mainblack : #111111;
+
+/*fonts*/
+    --font-principale: Arial, sans-serif;
+    --fontsizeBIG: 40px;
+    --fontsizeh3: 24px;
+
+    /*autres*/
+    --borderbloctest: 1px solid white;
+
+    --borderradiusphoto: 20px;
+    --taillemaxblocgeneral: 1600px;
+    
+
+
+}
+
+html,body{
+    height: 100%;
+    margin: 0;
+}
+
+body{
+    background-color: rgb(28, 29, 29);
+    display: flex;
+    flex-direction: column;
+    
+}
+
+h1{
+    color: var(--primarytext);
+    font-size: var(--fontsizeBIG);
+    font-family: var(--font-principale);
+}
+
+h2{
+    color: var(--primarytext);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 38px;
+}
+
+h3{
+    color: var(--primarytext);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: var(--fontsizeh3);
+
+}
+p{
+    color: aliceblue;
+    font-family: var(--font-principale);
+}
+
+
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 40px;
+    margin-top: 20px;
+    border-bottom: 3px solid var(--mainred);
+ 
+}
+
+
+.logo{
+    display: flex;
+    justify-content:flex-start ;
+    align-items: flex-start;
+    margin-bottom: 20px;
+ 
+    
+
+}
+.logo img{
+    width: 220px;
+
+}
+
+
+.Titreprincipal{
+    color: var(--primarytext);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 48px;
+    
+}
+
+
+.menus {
+   display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    
+    
+    
+}
+
+/* Barre de navigation*/
+nav a{
+     text-decoration: none;
+    color: inherit;
+}
+
+.navig-button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    text-align: center;
+    background-color: rgb(190, 34, 34);
+    width: 120px;
+    height: 30px;
+    border-radius: 1rem;
+    margin: 14px;
+}
+
+.navig-button:hover{
+    background-color: var(--mainredbrighter);
+    transform: scale(1.1);
+    box-shadow:0 0px 10px rgba(255, 22, 22, 0.692);
+    transition: 0.2s ease;
+}
+
+
+
+
+/* Bannière de la page d'acceuil*/
+
+.introduction{
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    margin: 0 auto;
+    justify-content: center;
+    
+
+}
+
+.banniere{
+    max-width: 100%;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.banniere img{
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+/*Design et comportement des blocs de la page HOME et QUI SUIS-JE */
+
+.intro-bloc{
+     display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: start;
+    border: var(--borderbloctest);
+    max-width: 1400px;
+    margin: 0 auto;
+    margin-top: 20px;
+    margin-bottom: 30px;
+    padding: 20px 10px;
+    gap: 20px;
+}
+
+.Article-intro{
+    border: var(--borderbloctest);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    max-width: 900px;
+    min-width: 260px;
+    padding: 20px;
+}
+
+.intro-photo{
+    border: var(--borderbloctest);
+    height: auto;
+    max-width: 500px;
+    border-radius: var(--borderradiusphoto);
+    overflow: hidden;
+    
+}
+.intro-photo img{
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+/*page qui suis-je?*/
+
+
+.container-histoire{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    border: var(--borderbloctest);
+    max-width: 1400px;
+    margin: 0 auto;
+    margin-top: 20px;
+    margin-bottom: 30px;
+    padding: 20px 10px;
+    gap: 20px;
+}
+
+.photo-portrait{
+    min-width: 120px;
+    max-width: 400px;
+    border-radius: var(--borderradiusphoto);
+    overflow: hidden;
+}
+
+.photo-portrait img{
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.Article-histoire{
+    display: flex;
+    flex-direction: column;
+    border: var(--borderbloctest);
+    min-width: 180px;
+    max-width: 900px;
+    padding: 10px;
+
+}
+
+/*Page Parcours*/
+.container-parcours{
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
+    border: var(--borderbloctest);
+    max-width: 1400px;
+    margin: 0 auto;
+    margin-top: 20px;
+    margin-bottom: 30px;
+    padding: 20px 10px;
+    gap: 20px;
+
+}
+
+.container-parcours h1{
+    border: var(--borderbloctest);
+    display: flex;
+    justify-content: center;
+}
+
+.container-parcours-groupe{
+    border: var(--borderbloctest);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.container-parcours-groupe h3{
+    text-align: center;
+}
+
+.image-carre{
+    max-width: 400px;
+    max-height: 400px;
+    border-radius: var(--borderradiusphoto);
+    overflow: hidden;
+
+}
+
+.image-carre img{
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.Article-parcours{
+    text-align: center;
+    border: var(--borderbloctest);
+    min-width: 180px;
+    max-width: 900px;
+    padding: 10px;
+
+}
+
+/*Bloc de texte sans images*/
+
+.bloc-text-nopic{
+    border: var(--borderbloctest);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+
+}
+
+/*Grille de la galerie des travaux*/
+
+.gallery-container{
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.gallery{
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    column-gap: 20px;
+    row-gap: 80px;
+}
+
+.gallery-element{
+    background: var(--mainred);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.gallery-element:hover{
+    transform: scale(1.12);
+    box-shadow:0 4px 40px rgba(255, 22, 22, 0.692);
+    transition: 0.2s ease;
+}
+
+.gallery-element img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-element-title {
+    text-align: center;
+    color: var(--basictext);
+    font-family: var(--font-principale);
+    
+}
+
+/*FORMULAIRE*/
+
+.formulaire-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    
+
+}
+
+.formulaire{
+    max-width: 1600px;
+    margin: 0 auto;
+    margin-bottom: 30px;
+}
+
+.formulaire fieldset{
+    background-color: var(--mainblack);
+    border-radius: 20px;
+    border: 3px dotted var(--mainredbrighter);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 30px;
+}
+
+.formulaire input,
+.formulaire select,
+.formulaire textarea{
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+
+/*FOOTER*/
+
+footer{
+    background-color: var(--mainblack);
+    font-size: 12px;
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
