@@ -14,17 +14,18 @@
     --fontsizeBIG: 44px;
     --fontsizeh2: 34px;
     --fontsizeh3: 24px;
+    --fontsizebasic: 16px;
 
     /*autres*/
     --borderbloctest: 1px solid white;
-
     --borderradiusphoto: 20px;
     --taillemaxblocgeneral: 1600px;
     --border-bloc-elements: 3px dotted var(--mainredbrighter);
 
-
-
 }
+
+
+/*--------------------------------------------------------------*/
 
 html,
 body {
@@ -61,6 +62,7 @@ h3 {
 p {
     color: aliceblue;
     font-family: var(--font-principale);
+    font-size: var(--fontsizebasic);
 }
 
 
@@ -69,8 +71,9 @@ p {
     justify-content: space-between;
     align-items: center;
     margin: 20px 40px;
-    margin-top: 20px;
+    margin-top: 1.4rem;
     border-bottom: 3px solid var(--mainred);
+    gap: 1rem;
 
 }
 
@@ -79,7 +82,7 @@ p {
     display: flex;
     justify-content: flex-start;
     align-items: flex-start;
-    margin-bottom: 20px;
+    margin-bottom: 1.4rem;
 }
 
 .logo img {
@@ -91,6 +94,7 @@ p {
     color: var(--primarytext);
     font-family: Arial, Helvetica, sans-serif;
     font-size: 48px;
+    text-align: center;
 
 }
 
@@ -111,7 +115,7 @@ nav a {
 .navig-button {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-around;
     color: white;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
@@ -120,7 +124,7 @@ nav a {
     width: 120px;
     height: 30px;
     border-radius: 1rem;
-    margin: 14px;
+    margin: 0.5rem;
 }
 
 .navig-button:hover {
@@ -130,18 +134,37 @@ nav a {
     transition: 0.2s ease;
 }
 
+.navig-button::after{
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: -2.5rem;
+    left: 50%;
+    transform: translate(-50%);
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.navig-button:active{
+    background-color: var(--basictext);
+    transform: scale(1);
+    box-shadow: 0 0px 10px var(--basictext);
+    color: var(--primarytext);
+}
+
+
+
 
 /* Bannière de la page d'acceuil*/
 
 .banniere {
     max-width: 100%;
-    margin-top: 20px;
-    margin-bottom: 40px;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
 }
 
 .banniere img {
     width: 100%;
-    height: 400px;
+    min-height: 240px;
     object-fit: cover;
     display: block;
 }
@@ -168,10 +191,12 @@ nav a {
     align-items: start;
     max-width: 1400px;
     margin: 0 auto;
-    margin-top: 20px;
-    margin-bottom: 30px;
-    padding: 30px 10px;
-    gap: 20px;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    gap: 1rem;
 }
 
 .bloc-articleA {
@@ -181,7 +206,7 @@ nav a {
     align-items: start;
     max-width: 900px;
     min-width: 260px;
-    padding: 20px;
+    padding: 1rem;
 }
 
 .intro-photo {
@@ -217,6 +242,7 @@ nav a {
 
 
 /*Page Parcours*/
+
 .container-parcours {
     display: flex;
     flex-direction: column;
@@ -224,10 +250,10 @@ nav a {
     justify-content: center;
     max-width: 1400px;
     margin: 0 auto;
-    margin-top: 20px;
-    margin-bottom: 30px;
-    padding: 20px 10px;
-    gap: 40px;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    gap: 3rem;
 
 }
 
@@ -245,7 +271,7 @@ nav a {
     flex-direction: column;
     justify-content: center;
     margin: 0 auto;
-    padding: 30px;
+    padding: 2rem;
 }
 
 .container-elements-vertA h3 {
@@ -255,12 +281,11 @@ nav a {
 .image-carre-groupe {
     display: flex;
     justify-content: space-between;
-    gap: 20px;
-
+    gap: 2rem;
 }
 
 .image-carre {
-    max-width: 240px;
+    width: clamp(120px, 20vw, 240px);
     aspect-ratio: 1/1;
     border-radius: var(--borderradiusphoto);
     overflow: hidden;
@@ -278,7 +303,7 @@ nav a {
 .image-rectangle-groupe {
     display: flex;
     justify-content: center;
-    gap: 20px;
+    gap: 2rem;
 }
 
 .image-rectangle {
@@ -301,7 +326,7 @@ nav a {
     text-align: center;
     min-width: 180px;
     max-width: 900px;
-    padding: 10px;
+    padding: 0.5rem;
 
 }
 
@@ -316,8 +341,10 @@ nav a {
     flex-direction: column;
     justify-content: center;
     text-align: center;
-    padding: 10px;
+    padding: 0.5rem;
     margin: 0 auto;
+    margin-top: 1.5rem;
+
 
 }
 
@@ -326,7 +353,7 @@ nav a {
 .gallery-container {
     max-width: 1600px;
     margin: 0 auto;
-    padding: 40px 20px;
+    padding: 3rem;
     display: flex;
     justify-content: center;
 }
@@ -335,8 +362,8 @@ nav a {
     display: grid;
     width: 100%;
     grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    column-gap: 20px;
-    row-gap: 80px;
+    column-gap: 2rem;
+    row-gap: 4rem;
 }
 
 .gallery-element {
@@ -377,7 +404,7 @@ nav a {
 .formulaire {
     max-width: 1600px;
     margin: 0 auto;
-    margin-bottom: 30px;
+    margin-bottom: 2rem;
 }
 
 .formulaire fieldset {
@@ -387,15 +414,15 @@ nav a {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    padding: 30px;
+    gap: 0.5rem;
+    padding: 2rem;
 }
 
 .formulaire input,
 .formulaire select,
 .formulaire textarea {
     width: 100%;
-    padding: 10px;
+    padding: 0.6rem;
     border-radius: 8px;
     border: none;
 }
@@ -410,4 +437,70 @@ footer {
     display: flex;
     justify-content: center;
     align-items: flex-end;
+}
+
+
+
+
+/*-------RESPONSIVE DESIGN TABLETTE 1024px------*/
+@media(max-width: 1024px){
+    p{
+        font-size: 14px;
+    }
+
+    h1{
+        font-size: 34px;
+    }
+
+    .header{
+        flex-direction: column;
+    }
+    
+    .bloc-articleA{
+        align-items: center;
+        text-align: center;
+    }
+    
+    .image-carre-groupe {
+        justify-content: center;
+        gap: 1rem;
+    }
+
+     .bloc-text-nopic{
+        margin: 1rem;
+    }
+    
+}
+
+
+/*-------RESPONSIVE DESIGN MOBILE 768px------*/
+
+@media(max-width: 768px){
+    .menus{
+        flex-direction: column;
+    }
+
+    .banniere {
+    margin-top: 0.4rem;
+    margin-bottom: 0.4rem;
+    }
+
+    .gallery-container{
+        padding: 1.5rem;
+
+    }
+
+    .gallery{
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        
+    }
+
+    .bloc-text-nopic{
+        margin: 1rem;
+    }
+    
+    .formulaire {
+        max-width: 70%;
+    }
+
 }
